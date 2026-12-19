@@ -334,7 +334,9 @@ dlg.querySelectorAll('[data-ts]').forEach(b=>b.addEventListener('click',()=>{if(
 [['tgCount','teamCount'],['tgSize','teamSize']].forEach(([id,k])=>$i(id).addEventListener('change',e=>{if(busy)return;S[k]=clamp(k,+e.target.value);store();renderAll()}));
 $i('tgAvoid').addEventListener('change',e=>{S.avoid=e.target.checked;store()});
 $i('tgStart').addEventListener('click',start);
-$i('tgCopy').addEventListener('click',()=>{if(!players.length){toast('복사할 이름이 없어요');return}copy(twoCol())});
+$i('tgCopy').addEventListener('click',()=>{if(!players.length){toast('복사할 이름이 없어요');return}copy(vsLines())});
+// 결과 복사: 같은 번호 줄끼리 "가나 vs 하나" 한 줄씩 (열을 맞출 필요가 없어 어떤 채팅창에서도 반듯함)
+function vsLines(){const out=[];for(let j=0;j<S.teamSize;j++){const row=Array.from({length:S.teamCount},(_,t)=>(S.slots[ix(t,j)]||'').trim()).filter(Boolean);if(row.length)out.push(row.join(' vs '))}return out.join('\n')}
 $i('tgClear').addEventListener('click',e=>{const b=e.currentTarget;if(!b.dataset.armed){b.dataset.armed=1;b.textContent='한 번 더 누르면 지워져요';setTimeout(()=>{if(b.dataset.armed){delete b.dataset.armed;b.textContent='전체 초기화'}},3000);return}
  delete b.dataset.armed;b.textContent='전체 초기화';S.slots=[];S.history=[];store();renderSlots();toast('참가자를 모두 지웠어요')});
 $i('tgOpen').addEventListener('click',()=>{renderAll();dlg.showModal();$i('tgClose').focus()});
